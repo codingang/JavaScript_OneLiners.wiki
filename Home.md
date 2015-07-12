@@ -8,10 +8,11 @@ var not_A = array.some(function(s) {
 If the predicate returns false for every element in the array then the eventual return value of .some is also false.
 ```
 You can also use Array.prototype.every which has the opposite behaviour - it returns false as soon as any predicate test fails, and only returns true if the predicate returns true for every element of the array:
-
+```
 var all_A = array.every(function(s) {
     return s === 'a';
 });
+```
 Using Array.prototype.filter is inefficient, since it is required to test every single element in the array with no opportunity to terminate early as soon as a contra-indicating result is found.
  
 #The Array native every(), filter(), map(), some(), forEach() methods
@@ -19,45 +20,48 @@ Using Array.prototype.filter is inefficient, since it is required to test every 
 ECMAScript 5 defines five native iterative method that's every(), filter(), map(), some(), forEach(); Each of methods accepts two arguments: a function to run on each item and an optional scope object in which to run the function(affection the value of this):
 
 every() method always return a boolean value "true" or "false" that base on run the give function on every item on every item in the array and returns true if function returns true for every true; what's that mean ?,ok, here is an example:
-
+```
 var a = [1, 2, 3, 4, 5 ,6],
 b = a.every(function(item, index, array){
 });
 console.log(b);//false 
+```
 why ?
 
 if you didn't return anything, this's considered as return things like 'null', you know 'null, undefined, ',NaN' and so on, it's converted as false;
-
+```
 var a = [1, 2, 3, 4, 5 ,6],
 b = a.every(function(item, index, array){
         return item;
 });
 console.log(b);//true
+```
 why ?
 
 cos, there's every item function return true; "why it's return true"?, cos,every item can converted as true;
-
+```
 var a = [1, 2, 3,null, 4, 5 ,6],
 b = a.every(function(item, index, array){
         return item;
 });
 console.log(b);//false 
+```
 why?
 
 cos,in this array they inclued a null item, it function false null, the null was every() converted as false;
-
+```
 var a = [1, 2, 3, 3, 4, 5 ,6],
 b = a.every(function(item, index, array){
         return item > 0;
 });
 console.log(b);//true 
 
-
 var a = [1, 2, 3, 3, 4, 5 ,6],
 b = a.every(function(item, index, array){
         return item > 1;
 });
 console.log(b);//false 
+```
 this feature almost like Underscorejs every() method,,,,oh,,ok,,sorry, exactly Underscorejs every() method almost same to native javascript array every() method;
 
 reference underscorejs document: http://underscorejs.org/#every
@@ -65,7 +69,7 @@ reference underscorejs document: http://underscorejs.org/#every
 In Summary: 1,every() methods only return two value:true or false; 2,runs the give function on every item, just any function return false; every() will return false, unless every item return true;
 
 ok, what's the second arguments use for?, consider example:
-
+```
 ['a', 'b', 'c'].every(function(item, index, arr){
     console.log(this);  //window
 });
@@ -75,7 +79,7 @@ ok, what's the second arguments use for?, consider example:
 }, 'richard');   
 ['a', 'b', 'c'].every(function(item, index, arr){ console.log(this.name);//richardong
 }, {name: 'richardong'});
-
+```
 some people would curiousness "String {0: "r", 1: "i", 2: "c", 3: "h", 4: "a", 5: "r", 6: "d"} ", that's simple,you can try this: console.log(new String('richardgong'));//String {0: "r", 1: "i", 2: "c", 3: "h", 4: "a", 5: "r", 6: "d", 7: "g", 8: "o", 9: "n", 10: "g"}
 
 through above example, the second every() method arguments is use for affection the first arguments "this" pointer value;
@@ -84,35 +88,39 @@ ok, next one:
 filter() method, Runs the give function on every item in the array and returns an array of all items for which the function returns true;
 
 here an example:
-
+```
 var a = [1, 2, 3, 3, null, 5 ,6,'richardgong', undefined],
 b = a.filter(function(item, index, array){              });
 console.log(b);//[]
+```
 why?
 
 filter just an array of items for which the function returns ture,,,here, obviously, return nothing, so the result array of item is nothing that's an empty array;
-
+```
     var a = [1, 2, 3, 3, null, 5 ,6,'richardgong', undefined],
     b = a.filter(function(item, index, array){
             return item;
     });
     console.log(b);//[1, 2, 3, 3, 5, 6, "richardgong"] 
+```
 why? cos null and undefined can't be conveted as ture, so,it's not retured;
-
+```
     var a = [1, 2, 3, 3, null, 5 ,6,'richardgong', undefined],
     b = a.filter(function(item, index, array){
             return true;
     });
     console.log(b);//[1, 2, 3, 3, null, 5, 6, "richardgong", undefined] 
+```
 what's happen?
 
 that's cos evey give function item in the array if it return true, the filter will return this item element itself to create a new array that's the "1, 2, 3, 3, null, 5, 6, "richardgong", undefined] " ;
-
+```
 var a = [1, 2, 3, 3, null, 5 ,6,'richardgong', undefined],
 b = a.filter(function(item, index, array){
         return index;
 });
 console.log(b);// [2, 3, 3, null, 5, 6, "richardgong", undefined] 
+```
 why ?
 
 you know the array index start as 0, when function return 0 that's conveted as return false; you konw 0 converted to boolean type as false; in this example, the item "1",will not be retured; so,,final result is :[2, 3, 3, null, 5, 6, "richardgong", undefined]
